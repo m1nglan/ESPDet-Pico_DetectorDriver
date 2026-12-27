@@ -1,0 +1,7 @@
+-mlongcalls
+-fno-builtin-memcpy
+-fno-builtin-memset
+-fno-builtin-bzero
+-mdisable-hardware-atomics
+"-specs=D:/Desktop/ESP-IDF/PartClassifier_allRepos/ESPDet-Pico_DetectorDriver/build/specs/picolibc.specs"
+-fno-rtti
