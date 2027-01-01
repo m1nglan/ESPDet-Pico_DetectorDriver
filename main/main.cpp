@@ -16,6 +16,16 @@
 #include "esp_log.h"
 #include "driver/detector_driver.hpp"
 
+/* 功能开关：
+ *   1 = 摄像头实时检测 + 板端网页（camera_web.cpp，SoftAP PartDetector / 12345678）
+ *   0 = 只跑 t1~t4 静态图片测试（无需摄像头）
+ */
+#define ENABLE_CAMERA_WEB 1
+
+#if ENABLE_CAMERA_WEB
+extern "C" void camera_web_start(void);
+#endif
+
 static const char *TAG = "detectortest";
 
 /*
@@ -32,6 +42,7 @@ extern const uint8_t t3_jpg_end[]   asm("_binary_t3_jpg_end");
 extern const uint8_t t4_jpg_start[] asm("_binary_t4_jpg_start");
 extern const uint8_t t4_jpg_end[]   asm("_binary_t4_jpg_end");
 
+#if !ENABLE_CAMERA_WEB
 static void run_one(DetectorDriver &driver, const char *name, const uint8_t *start, const uint8_t *end)
 {
     size_t len = (size_t)(end - start);
@@ -43,11 +54,16 @@ static void run_one(DetectorDriver &driver, const char *name, const uint8_t *sta
                  (int)i, d.category, d.score, d.x1, d.y1, d.x2, d.y2);
     }
 }
+#endif
 
 extern "C" void app_main(void)
 {
     ESP_LOGI(TAG, "ESP-DL Model Test: ESPDet-Pico part detector");
 
+#if ENABLE_CAMERA_WEB
+    ESP_LOGI(TAG, "ENABLE_CAMERA_WEB=1 -> camera live detection + web UI");
+    camera_web_start();
+#else
     DetectorDriver driver;
     esp_err_t ret = driver.init();
     if (ret != ESP_OK) {
@@ -61,4 +77,5 @@ extern "C" void app_main(void)
     run_one(driver, "t4.jpg", t4_jpg_start, t4_jpg_end);
 
     ESP_LOGI(TAG, "All tests complete.");
+#endif
 }

@@ -1,0 +1,29 @@
+Command: ninja all
+Loading defaults file D:/Desktop/ESP-IDF/PartClassifier_allRepos/ESPDet-Pico_DetectorDriver/sdkconfig.defaults...
+info: C:\Users\30709\AppData\Local\Temp\kconfgen_tmp4wtc1aw8:11 CONFIG_ESP32S3_SPIRAM_SUPPORT was replaced with CONFIG_SPIRAM
+info: C:\Users\30709\AppData\Local\Temp\kconfgen_tmp4wtc1aw8:22 CONFIG_TASK_WDT was replaced with CONFIG_ESP_TASK_WDT_INIT
+info: C:\Users\30709\AppData\Local\Temp\kconfgen_tmp4wtc1aw8:23 CONFIG_INT_WDT_TIMEOUT_MS was replaced with CONFIG_ESP_INT_WDT_TIMEOUT_MS
+warning: unknown kconfig symbol 'PIE_V1_BOOST' assigned to 'y' in D:/Desktop/ESP-IDF/PartClassifier_allRepos/ESPDet-Pico_DetectorDriver/sdkconfig.defaults
+Configuration Report                                                           
++-----------------------------------------------------------------------------+
+|  Parser Version: 1                                                          |
+|  Verbosity: default                                                         |
+|  Defaults policy: sdkconfig                                                 |
+|  Status: Finished with notifications                                        |
+|                                                                             |
+| Miscellaneous                                                               |
+| +-------------------------------------------------------------------------+ |
+| | * BT_NIMBLE_MESH_PROVISIONER (defined at                                | |
+| | D:/esp/.espressif/v6.0.2/esp-idf/components/bt/host/nimble/Kconfig.in:… | |
+| | 'default 0' is not a valid bool value (only 'y' and 'n' are allowed).   | |
+| | Value is treated as 'n'.                                                | |
+| | * FATFS_PRINT_LLI (defined at                                           | |
+| | D:/esp/.espressif/v6.0.2/esp-idf/components/fatfs/Kconfig:230):         | |
+| | 'default 0' is not a valid bool value (only 'y' and 'n' are allowed).   | |
+| | Value is treated as 'n'.                                                | |
+| | * FATFS_PRINT_FLOAT (defined at                                         | |
+| | D:/esp/.espressif/v6.0.2/esp-idf/components/fatfs/Kconfig:235):         | |
+| | 'default 0' is not a valid bool value (only 'y' and 'n' are allowed).   | |
+| | Value is treated as 'n'.                                                | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+

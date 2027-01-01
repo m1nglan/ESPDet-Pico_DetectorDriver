@@ -18,13 +18,41 @@ idf.py build
 idf.py -p COMx flash monitor
 ```
 
-启动后对 `t1.jpg` ~ `t4.jpg` 四张测试图依次推理，日志形如：
+`main/main.cpp` 顶部有功能开关 `#define ENABLE_CAMERA_WEB`：
+
+- `ENABLE_CAMERA_WEB 1`（默认）：启动 OV3660 摄像头 + 板端网页实时检测（见下节「摄像头实时检测网页」）
+- `ENABLE_CAMERA_WEB 0`：只对 `t1.jpg` ~ `t4.jpg` 四张测试图依次推理，日志形如：
 
 ```
 I (...) detectortest: t1.jpg => 12 detections
 I (...) detectortest:   [0] category=0 score=0.9737 box=(113,114,158,128)
 ...
 ```
+
+---
+
+## 摄像头实时检测网页（ENABLE_CAMERA_WEB=1）
+
+- 摄像头：OV3660（DVP，QVGA 320×240，RGB565→RGB888），驱动 `main/driver/camera_driver.c/.h` 与 PartClassifier 共用，esp32-camera 自动探测传感器并在日志打印 `Sensor: OV3660 (PID=0x3660)`
+- 逻辑在独立文件 `main/camera_web.cpp`，不改动 `camera_driver.c/.h` 与 `detector_driver.*`
+- 流程：摄像头取帧 → `DetectorDriver::infer_rgb()` → 板端在 RGB888 帧上画红框 → `dl::image::sw_encode_jpeg()` 编码 → HTTP 下发
+- 网络：板子开 SoftAP，SSID `PartDetector`，密码 `12345678`，信道 1
+
+用手机/电脑连接该热点后访问：
+
+```
+http://192.168.4.1/
+```
+
+页面用 canvas 轮询 `/frame.jpg` 显示带框画面，并轮询 `/stats` 显示检测数量/推理耗时和每个框的置信度标签；`/stats` 返回 JSON `{count,infer_ms,w,h,boxes:[{score,x1,y1,x2,y2}]}`。串口日志每帧输出 `frame N: X parts, infer Y ms, jpeg Z B`。
+
+```bash
+# 修改 ENABLE_CAMERA_WEB 后重新编译烧录
+idf.py build
+idf.py -p COMx flash monitor
+```
+
+> 串口默认 COM20（见 `.vscode/settings.json`）；本机 venv 调试可用 `ESPDet-espdl\.venv\Scripts\python.exe`。
 
 测试图（来自 ESPDet-espdl 验证集）：
 
@@ -117,7 +145,9 @@ typedef struct {
 | `main/t1.jpg` ~ `t4.jpg` | 测试图片（验证集抽样） |
 | `main/driver/detector_driver.hpp` | 驱动 API 声明 |
 | `main/driver/detector_driver.cpp` | 驱动实现 |
-| `main/main.cpp` | 测试主程序 |
+| `main/driver/camera_driver.h/.c` | OV3660 摄像头驱动（RGB565→RGB888，复用 PartClassifier） |
+| `main/camera_web.cpp` | 摄像头实时检测 + 板端 HTTP 网页（SoftAP + 画框 + JPEG） |
+| `main/main.cpp` | 主程序（`ENABLE_CAMERA_WEB` 宏开关） |
 | `main/CMakeLists.txt` | 组件构建配置（嵌入 jpg + model.espdl） |
 | `main/idf_component.yml` | 组件依赖 |
 | `partitions.csv` | 分区表（模型嵌入 app rodata） |
@@ -131,4 +161,6 @@ typedef struct {
 |------|------|
 | ESP-IDF | ≥ 5.3（本项目使用 v6.0.2） |
 | espressif/esp-dl | 3.0.0（managed_components） |
+| espressif/esp32-camera | ^2.0（OV3660 驱动 + JPEG/传感器组件，管理组件） |
 | espressif/esp_new_jpeg | ^1（esp-dl 间接依赖） |
+| ESP-IDF 内置 | esp_wifi / esp_netif / esp_event / nvs_flash / esp_http_server / lwip |

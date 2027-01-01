@@ -37,6 +37,30 @@ dependencies:
     - esp32s3
     - esp32s31
     version: 3.3.18
+  espressif/esp32-camera:
+    component_hash: 0f387314ef24dcb2b2290333c8efeb3377d5916b862efdab7d4609c7b36bb7d3
+    dependencies:
+    - name: espressif/esp_jpeg
+      registry_url: https://components.espressif.com
+      require: public
+      version: ^1.3.1
+    - name: idf
+      require: private
+      version: '>=5.1'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 2.2.0
+  espressif/esp_jpeg:
+    component_hash: 47d19eac5f76fac06798c04f4d2579c7ab26fd33280ed10f43d8895175376bdf
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com
+      type: service
+    version: 1.3.2
   espressif/esp_new_jpeg:
     component_hash: e1e7e6991193c41ed6c9fc386702aa7821433319e7aa9c3147cd3236310cd69c
     dependencies: []
@@ -62,7 +86,8 @@ dependencies:
     version: 6.0.2
 direct_dependencies:
 - espressif/esp-dl
+- espressif/esp32-camera
 - idf
-manifest_hash: e63618dffeaf224b8434c98ceb61ca669a0511ce9bbfc88cf710e63bf3aa0aaf
+manifest_hash: 275dff914f30b04a8aa875e42c954c7b8e28d67b66933ad19b4213806267860f
 target: esp32s3
 version: 3.0.0

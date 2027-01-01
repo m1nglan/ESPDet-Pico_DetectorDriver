@@ -4,3 +4,5 @@ dependencies:
   espressif/esp-dl:
     version: "*"
     public: true
+  espressif/esp32-camera:
+    version: "^2.0"

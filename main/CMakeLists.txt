@@ -17,9 +17,12 @@ set(embed_bin_files
     "model.espdl"
 )
 
-idf_component_register(SRCS "main.cpp" "driver/detector_driver.cpp"
+idf_component_register(SRCS "main.cpp" "camera_web.cpp"
+                            "driver/detector_driver.cpp" "driver/camera_driver.c"
                     INCLUDE_DIRS "." "driver"
-                    REQUIRES espressif__esp-dl)
+                    REQUIRES espressif__esp-dl espressif__esp32-camera
+                             esp_wifi esp_netif esp_event nvs_flash esp_timer
+                             esp_http_server lwip)
 
 # Embed files into rodata (creates _binary_t1_jpg_start, _binary_model_espdl_start etc.)
 foreach(bin_file ${embed_bin_files})

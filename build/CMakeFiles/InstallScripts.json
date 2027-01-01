@@ -166,6 +166,8 @@
 		"D:/Desktop/ESP-IDF/PartClassifier_allRepos/ESPDet-Pico_DetectorDriver/build/esp-idf/espressif__dl_fft/cmake_install.cmake",
 		"D:/Desktop/ESP-IDF/PartClassifier_allRepos/ESPDet-Pico_DetectorDriver/build/esp-idf/espressif__esp_new_jpeg/cmake_install.cmake",
 		"D:/Desktop/ESP-IDF/PartClassifier_allRepos/ESPDet-Pico_DetectorDriver/build/esp-idf/espressif__esp-dl/cmake_install.cmake",
+		"D:/Desktop/ESP-IDF/PartClassifier_allRepos/ESPDet-Pico_DetectorDriver/build/esp-idf/espressif__esp_jpeg/cmake_install.cmake",
+		"D:/Desktop/ESP-IDF/PartClassifier_allRepos/ESPDet-Pico_DetectorDriver/build/esp-idf/espressif__esp32-camera/cmake_install.cmake",
 		"D:/Desktop/ESP-IDF/PartClassifier_allRepos/ESPDet-Pico_DetectorDriver/build/esp-idf/main/cmake_install.cmake"
 	],
 	"Parallel" : false
